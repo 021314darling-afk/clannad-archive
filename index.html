@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sakura">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CLANNAD · 光玉纪事 | 个人记忆档案</title>
+  <meta name="description" content="收藏 CLANNAD 人物图鉴、光影画廊与经典台词名场面的个人纪念站点。写作 CLANNAD，读作人生。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 背景动态粒子画布（樱花飘落 / 光玉升空） -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部毛玻璃导航栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="返回顶部">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 32" width="34" height="28">
+            <ellipse cx="20" cy="18" rx="16" ry="12" fill="var(--accent)" />
+            <ellipse cx="14.5" cy="15.5" rx="1.6" ry="2.6" fill="#3a2c35" />
+            <ellipse cx="25.5" cy="15.5" rx="1.6" ry="2.6" fill="#3a2c35" />
+            <ellipse cx="11" cy="18.5" rx="2.4" ry="1.3" fill="rgba(255,255,255,0.45)" />
+            <ellipse cx="29" cy="18.5" rx="2.4" ry="1.3" fill="rgba(255,255,255,0.45)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CLANNAD</strong>
+          <small>光玉纪事</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#top">首页</a>
+        <a href="#characters">人物图鉴</a>
+        <a href="#gallery">图片画廊</a>
+        <a href="#quotes">经典台词</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="particles-toggle" class="icon-btn" title="开关飘落特效" aria-pressed="true">
+          <span class="btn-dot" aria-hidden="true">✦</span>
+          <span class="btn-label">特效</span>
+        </button>
+        <button type="button" id="theme-toggle" class="theme-btn" title="切换樱花坂 / 光玉星空主题">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">🌸</span>
+          <span class="theme-label" id="theme-label">光玉夜空</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首页视觉 Hero 区 -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="images/hero-sakura.jpg" alt="" class="hero-img hero-img-sakura" />
+        <img src="images/hero-orbs.jpg" alt="" class="hero-img hero-img-orbs" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-pill">
+          <span class="pill-spark">✦</span>
+          <span>光坂小镇 · 个人回忆档案</span>
+        </div>
+
+        <h1 class="hero-title">
+          写作 <span class="title-highlight">CLANNAD</span>，读作人生
+        </h1>
+
+        <p class="hero-subtitle">
+          从光坂高校樱花漫舞的坡道出发，穿过盛夏的向日葵花田与冬夜微亮的街灯。<br />
+          在这里把喜欢的角色、动人的画面与难忘的台词，一颗颗收进属于自己的光玉里。
+        </p>
+
+        <!-- 团子大家族装饰条 -->
+        <div class="dango-parade" aria-hidden="true">
+          <span class="dango dango-1" title="红豆团子"><i></i><i></i></span>
+          <span class="dango dango-2" title="蓝天团子"><i></i><i></i></span>
+          <span class="dango dango-3" title="向日葵团子"><i></i><i></i></span>
+          <span class="dango dango-4" title="紫藤团子"><i></i><i></i></span>
+          <span class="dango dango-5" title="海星团子"><i></i><i></i></span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#characters" class="btn btn-primary">探索人物图鉴</a>
+          <button type="button" id="hero-theme-switch" class="btn btn-glass">
+            切换到光玉星空
+          </button>
+        </div>
+
+        <div class="hero-stats" aria-label="档案概览">
+          <div class="stat-item">
+            <strong id="stat-characters">14</strong>
+            <span>收录人物</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <strong id="stat-gallery">6</strong>
+            <span>光影画廊</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <strong id="stat-quotes">14</strong>
+            <span>经典台词</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <strong id="stat-orbs">0</strong>
+            <span>已点亮光玉</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块一：人物图鉴 -->
+    <section id="characters" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">CHARACTER DOSSIER</span>
+            <h2 class="section-title">人物图鉴</h2>
+            <p class="section-desc">点击任意角色卡片，查看详细档案、人物羁绊与专属台词；点击关系标签可直接跳转。</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="tablist" aria-label="人物篇章筛选">
+            <button type="button" class="filter-pill is-active" data-char-filter="全部">全部角色</button>
+            <button type="button" class="filter-pill" data-char-filter="双篇贯穿">双篇贯穿</button>
+            <button type="button" class="filter-pill" data-char-filter="学园篇">学园篇</button>
+            <button type="button" class="filter-pill" data-char-filter="After Story">After Story</button>
+          </div>
+
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="char-search" placeholder="搜索名字、声优或关键词…" autocomplete="off" />
+          </label>
+        </div>
+
+        <div id="character-grid" class="character-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 板块二：图片画廊 -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">MEMORY GALLERY</span>
+            <h2 class="section-title">光影画廊</h2>
+            <p class="section-desc">记录四季更迭里的光坂小镇与难忘场景。点击图片可全屏赏析，手机端支持左右滑动切换。</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="tablist" aria-label="画廊分类筛选">
+            <button type="button" class="filter-pill is-active" data-gallery-filter="全部">全部画面</button>
+            <button type="button" class="filter-pill" data-gallery-filter="学园篇">学园篇</button>
+            <button type="button" class="filter-pill" data-gallery-filter="After Story">After Story</button>
+            <button type="button" class="filter-pill" data-gallery-filter="小镇风景">小镇风景</button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 板块三：经典台词与名场面墙 -->
+    <section id="quotes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">QUOTES &amp; SCENES</span>
+            <h2 class="section-title">经典台词与名场面墙</h2>
+            <p class="section-desc">那些曾让你眼眶发热的瞬间，可以点击“点亮光玉”收藏在本地，或一键复制分享。</p>
+          </div>
+        </div>
+
+        <!-- 随机重温卡片 -->
+        <div class="spotlight-card" id="quote-spotlight">
+          <div class="spotlight-badge">✦ 随机重温 · 记忆光玉</div>
+          <blockquote class="spotlight-text" id="spotlight-text"></blockquote>
+          <div class="spotlight-footer">
+            <div class="spotlight-meta">
+              <strong id="spotlight-speaker"></strong>
+              <span id="spotlight-scene"></span>
+            </div>
+            <button type="button" id="random-quote-btn" class="btn btn-soft">换一句重温 ↻</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="tablist" aria-label="台词篇章筛选">
+            <button type="button" class="filter-pill is-active" data-quote-filter="全部">全部台词</button>
+            <button type="button" class="filter-pill" data-quote-filter="学园篇">学园篇</button>
+            <button type="button" class="filter-pill" data-quote-filter="After Story">After Story</button>
+            <button type="button" class="filter-pill" data-quote-filter="已点亮">✦ 已点亮光玉</button>
+          </div>
+        </div>
+
+        <div id="quotes-grid" class="quotes-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚与更新说明 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>CLANNAD · 光玉纪事</strong>
+        <p>愿每份微小的幸福，都在这座小镇化作温暖的光玉。</p>
+      </div>
+
+      <details class="update-guide">
+        <summary>如何随时添加我自己的图片、角色或台词？</summary>
+        <div class="update-guide-body">
+          <p>本站全部内容采用纯静态数据文件驱动，无需复杂工具即可更新：</p>
+          <ul>
+            <li><strong>加图片</strong>：将图片放入 <code>images/</code> 文件夹，再在 <code>data/gallery.js</code> 中复制添加一条记录即可。</li>
+            <li><strong>换人物头像 / 加角色</strong>：将头像放入 <code>images/characters/</code>，在 <code>data/characters.js</code> 填写 <code>avatar</code> 路径或新增角色。</li>
+            <li><strong>加台词或观后感</strong>：直接在 <code>data/quotes.js</code> 中追加内容。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <!-- 人物详情弹窗 -->
+  <div id="character-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-char-name" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="关闭角色详情">✕</button>
+      <div id="modal-char-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 图片全屏灯箱 -->
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片大图浏览" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="上一张">‹</button>
+    <figure class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <div class="lightbox-meta">
+          <span class="lightbox-tag" id="lightbox-tag"></span>
+          <span class="lightbox-counter" id="lightbox-counter"></span>
+        </div>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一张">›</button>
+  </div>
+
+  <!-- 轻量提示条 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/characters.js"></script>
+  <script src="data/gallery.js"></script>
+  <script src="data/quotes.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
